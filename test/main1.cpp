@@ -9,14 +9,13 @@
 #define DEF_DIR12  5
 #define DEF_STEP12 4
 #define DEF_EN    8
-#define pinSw_1 32
-//#define pinSw_2 34
-#define pinSensorCaneta 42
+#define pinSw_1 42
+#define pinSw_2 40
+#define pinSensorCaneta 50
 #define pinControlServo_1 48
 #define pinControlServo_2 24
 // #define botao1 40
 // #define botao2 42
-// #define pinInfravermelho 42
 
 Garra garraAF;
 Garra garraSD;
@@ -35,8 +34,11 @@ void setup() {
    garraSD.begin(pinControlServo_2, pinTRIG, pinECHO, 2);
    braco1.begin(true);
    sensorCaneta.begin(pinSensorCaneta);
-   recalibracao.begin(pinSw_1); 
-   Serial.println("ArduinoOK1");
+   recalibracao.begin(pinSw_1, pinSw_2);
+   if(recalibracao.recalibrar(&braco1))
+   {
+    Serial.println("ArduinoOK1");
+   }
 }
 
 void loop()
@@ -46,6 +48,13 @@ void loop()
         Serial.println("SensorPresenca1");
     }else {
         Serial.println("SensorPresenca0");
+    }
+    if(sensorCaneta.detected())
+    {
+        Serial.println("SensorCaneta1");
+    }
+    else {
+        Serial.println("SensorCaneta0");
     }
     if(Serial.available() > 0)
     {
@@ -80,5 +89,5 @@ void loop()
     }
 
     command = "default";
-    
+    delay(500);
 } 

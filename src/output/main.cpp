@@ -35,7 +35,7 @@ void setup() {
    garraAF.begin(pinControlServo_1, pinTRIG, pinECHO, 1);
    garraSD.begin(pinControlServo_2, pinTRIG, pinECHO, 2);
    braco1.begin(true);
-   recalibracao.begin(pinSw_1);
+   //recalibracao.begin(pinSw_1);
 
    Serial.println("#####################");
    Serial.println("Braco Scara Iniciado!");
